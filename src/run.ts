@@ -1,4 +1,4 @@
-import chalk from 'chalk';
+import { styleText } from 'node:util';
 import { analyze } from './analyze.js';
 import { directDependencies } from './lib/directDependencies.js';
 import type { DirectDependency } from './lib/directDependencies.js';
@@ -29,9 +29,11 @@ async function run(options: RunOptions): Promise<number> {
 
     if (diagnostics.gitHubRateLimited > 0) {
       console.error(
-        chalk.yellow(
+        styleText(
+          'yellow',
           `⚠ GitHub rate limit reached — archived/topic status is unknown for ${diagnostics.gitHubRateLimited} package(s). ` +
             `Set GITHUB_TOKEN to raise the limit (60 → 5000 requests/hour).`,
+          { stream: process.stderr },
         ),
       );
     }
